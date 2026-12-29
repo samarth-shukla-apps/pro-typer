@@ -5,29 +5,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Account Deletion - Pro Typer</title>
+    <title>Account & Data Deletion - Pro Typer</title>
+    <meta name="description" content="Request deletion of your Pro Typer account and associated data.">
 
-    <link rel="icon" href="assets/favicon.png">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
 
-    <!-- EmailJS SDK -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
 
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background: #eff8ff;
-            color: #1e293b;
+            color: #1E293B;
+            overflow-x: hidden;
+            margin: 0;
         }
 
-        .glass {
-            background: rgba(255, 255, 255, 0.85);
+        #groovy-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+        }
+
+        .bento-card {
+            background: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(16px);
-            border: 1px solid white;
-            box-shadow: 0 15px 50px rgba(37, 99, 235, 0.1);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 40px -10px rgba(0, 100, 200, 0.15);
+            border-radius: 1.5rem;
         }
 
         .field {
@@ -37,6 +49,7 @@
             border-radius: 12px;
             outline: none;
             background: white;
+            transition: 0.2s;
         }
 
         .field:focus {
@@ -72,34 +85,136 @@
             border-color: #2563eb;
             background: #eff6ff;
         }
+
+        #mobile-menu {
+            display: none;
+        }
+
+        #mobile-menu.open {
+            display: flex;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .floating-img {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .floating-img {
+                animation: none;
+            }
+        }
     </style>
 </head>
 
-<body class="min-h-screen">
+<body class="relative min-h-screen">
 
-    <!-- Navbar -->
-    <nav class="bg-white bg-opacity-80 border-b border-blue-100">
-        <div class="max-w-5xl mx-auto px-5 py-4 flex justify-between items-center">
+    <canvas id="groovy-canvas"></canvas>
 
-            <a href="index.html" class="flex items-center gap-3 font-extrabold text-xl">
-                <img src="assets/logo.png" class="w-10 h-10 rounded-lg" alt="Pro Typer Logo">
-                Pro Typer
+    <!-- HEADER / NAVBAR -->
+    <nav
+        class="fixed w-full z-50 bg-white bg-opacity-70 backdrop-filter backdrop-blur-lg py-4 px-4 sm:px-6 transition-all shadow-sm">
+
+        <div class="max-w-6xl mx-auto flex justify-between items-center relative">
+
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="assets/logo.png" alt="Pro Typer Logo" class="w-10 h-10 rounded-xl shadow-sm">
+
+                    <span class="text-xl font-extrabold tracking-tight text-gray-900">
+                        Pro Typer
+                    </span>
+                </a>
+            </div>
+
+            <div class="hidden md:flex gap-8 font-semibold text-gray-700">
+                <a href="index.html#modes" class="hover:text-blue-600 transition-colors">
+                    Modes
+                </a>
+
+                <a href="index.html#ranksandxp" class="hover:text-blue-600 transition-colors">
+                    Ranks & XP
+                </a>
+
+                <a href="aboutus.html" class="hover:text-blue-600 transition-colors">
+                    Developers
+                </a>
+            </div>
+
+            <div class="flex items-center gap-4">
+
+                <a href="https://play.google.com/store/apps/details?id=com.samarthshukla.protyper" target="_blank"
+                    rel="noopener noreferrer"
+                    class="hidden sm:inline-block px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-full transition-all shadow-md">
+                    Download
+                </a>
+
+                <button id="menu-btn" class="md:hidden text-gray-900 focus:outline-none"
+                    aria-label="Toggle navigation menu" aria-expanded="false">
+
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16">
+                        </path>
+
+                    </svg>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- MOBILE MENU -->
+        <div id="mobile-menu"
+            class="flex-col absolute top-full left-0 w-full bg-white bg-opacity-95 backdrop-blur-xl border-b border-gray-200 shadow-xl py-6 px-6 gap-6 font-bold text-center text-lg text-gray-800 transition-all duration-300">
+
+            <a href="index.html#modes" class="mobile-link hover:text-blue-600">
+                Modes
             </a>
 
-            <a href="privacy-policy.html" class="text-blue-700 font-semibold text-sm">
+            <a href="index.html#ranksandxp" class="mobile-link hover:text-blue-600">
+                Ranks & XP
+            </a>
+
+            <a href="aboutus.html" class="mobile-link hover:text-blue-600">
+                Developers
+            </a>
+
+            <a href="privacy-policy.html" class="mobile-link hover:text-blue-600">
                 Privacy Policy
+            </a>
+
+            <a href="https://play.google.com/store/apps/details?id=com.samarthshukla.protyper" target="_blank"
+                rel="noopener noreferrer"
+                class="px-6 py-3 mt-2 bg-blue-600 text-white rounded-full mx-auto w-max shadow-md">
+                Download Now
             </a>
 
         </div>
     </nav>
 
 
-    <!-- Main Content -->
-    <main class="max-w-3xl mx-auto px-4 py-14">
+    <!-- MAIN CONTENT -->
+    <main class="max-w-3xl mx-auto px-4 pt-32 pb-20 relative z-10">
 
+        <!-- PAGE INTRO -->
         <div class="text-center mb-10">
 
-            <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-xs font-bold uppercase">
+            <span
+                class="inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest">
                 Account Support
             </span>
 
@@ -107,7 +222,7 @@
                 Account & Data Deletion
             </h1>
 
-            <p class="text-gray-600 text-lg">
+            <p class="text-gray-700 text-base sm:text-lg max-w-2xl mx-auto">
                 We're sorry to see you go. You can request deletion
                 of your Pro Typer account and associated data here.
             </p>
@@ -115,62 +230,103 @@
         </div>
 
 
-        <!-- Information -->
-        <div class="glass rounded-3xl p-7 mb-7">
+        <!-- INFORMATION CARD -->
+        <div class="bento-card p-7 sm:p-9 mb-7">
 
-            <h2 class="text-xl font-extrabold mb-4">
-                What happens when you delete your account?
-            </h2>
+            <div class="flex items-center gap-3 mb-5">
 
-            <ul class="space-y-3 text-gray-600 text-sm">
+                <div class="w-11 h-11 rounded-xl bg-blue-100 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
-                <li>• Your Pro Typer account will be deleted.</li>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z">
+                        </path>
 
-                <li>• Associated cloud-synced gameplay progress and profile data will be deleted, where applicable.</li>
+                    </svg>
+                </div>
 
-                <li>• Your account-related information will no longer be available through Pro Typer.</li>
+                <h2 class="text-xl font-extrabold text-gray-900">
+                    What happens when you delete your account?
+                </h2>
 
-                <li>• Local data stored on your device may need to be removed separately.</li>
+            </div>
+
+            <ul class="space-y-4 text-gray-700 text-sm">
+
+                <li class="flex gap-3">
+                    <span class="text-blue-600 font-black">✓</span>
+                    Your Pro Typer account will be deleted after your request is verified and processed.
+                </li>
+
+                <li class="flex gap-3">
+                    <span class="text-blue-600 font-black">✓</span>
+                    Associated cloud-synced gameplay progress and profile data will be deleted, where applicable.
+                </li>
+
+                <li class="flex gap-3">
+                    <span class="text-blue-600 font-black">✓</span>
+                    Your account-related information will no longer be available through Pro Typer.
+                </li>
+
+                <li class="flex gap-3">
+                    <span class="text-blue-600 font-black">✓</span>
+                    Local data stored on your device may need to be removed separately.
+                </li>
 
             </ul>
 
-            <p class="text-sm text-gray-500 mt-5">
-                We may retain certain information where required by law
-                or for legitimate security purposes. We will explain
-                any applicable retention period.
-            </p>
+            <div class="mt-6 p-4 bg-blue-50 rounded-xl border border-blue-100">
+
+                <p class="text-xs text-blue-900 leading-relaxed">
+                    We may retain certain information where required by law
+                    or for legitimate security purposes. Any applicable
+                    retention period will be explained.
+                </p>
+
+            </div>
 
         </div>
 
 
-        <!-- Request Form -->
-        <div class="glass rounded-3xl p-7 sm:p-9">
+        <!-- REQUEST FORM -->
+        <div class="bento-card p-7 sm:p-9">
 
-            <h2 class="text-2xl font-extrabold mb-2">
-                Submit a Request
-            </h2>
+            <div class="mb-7">
 
-            <p class="text-gray-500 text-sm mb-7">
-                Fill in the details below to submit your request.
-            </p>
+                <span class="text-xs font-black text-blue-600 uppercase tracking-widest">
+                    Request Form
+                </span>
+
+                <h2 class="text-2xl sm:text-3xl font-black text-gray-900 mt-2 mb-2">
+                    Submit a Request
+                </h2>
+
+                <p class="text-gray-600 text-sm">
+                    Provide your account details so we can identify your request.
+                </p>
+
+            </div>
 
 
             <form id="deletionForm" class="space-y-6">
 
-                <!-- Google Account Email -->
+                <!-- GOOGLE EMAIL -->
                 <div>
-                    <label for="email" class="block font-bold text-sm mb-2">
+
+                    <label for="email" class="block font-bold text-sm mb-2 text-gray-800">
                         Google Account Email *
                     </label>
 
                     <input type="email" id="email" class="field" placeholder="Enter your registered Google email"
                         autocomplete="email" required>
+
                 </div>
 
 
-                <!-- Player ID -->
+                <!-- PLAYER ID -->
                 <div>
-                    <label for="playerId" class="block font-bold text-sm mb-2">
+
+                    <label for="playerId" class="block font-bold text-sm mb-2 text-gray-800">
                         Player ID *
                     </label>
 
@@ -180,91 +336,118 @@
                     <p class="text-xs text-gray-500 mt-2">
                         You can find your Player ID in the Profile section of Pro Typer.
                     </p>
+
                 </div>
 
 
-                <!-- Request Type -->
+                <!-- REQUEST TYPE -->
                 <div>
-                    <label class="block font-bold text-sm mb-3">
+
+                    <label class="block font-bold text-sm mb-3 text-gray-800">
                         What would you like to do? *
                     </label>
 
                     <div class="space-y-3">
 
-                        <label class="request-option flex items-start gap-3 bg-white p-4 rounded-xl border">
-                            <input type="radio" name="requestType" value="Complete Account Deletion" required>
+                        <label
+                            class="request-option flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200">
+
+                            <input type="radio" name="requestType" value="Complete Account Deletion" required
+                                class="mt-1">
 
                             <span>
-                                <strong>Delete my account</strong>
+                                <strong class="text-gray-900">
+                                    Delete my account
+                                </strong>
 
                                 <span class="block text-sm text-gray-500 mt-1">
                                     Permanently delete my account and associated data.
                                 </span>
                             </span>
+
                         </label>
 
 
-                        <label class="request-option flex items-start gap-3 bg-white p-4 rounded-xl border">
-                            <input type="radio" name="requestType" value="Partial Data Deletion">
+                        <label
+                            class="request-option flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200">
+
+                            <input type="radio" name="requestType" value="Partial Data Deletion" class="mt-1">
 
                             <span>
-                                <strong>Delete specific data</strong>
+                                <strong class="text-gray-900">
+                                    Delete specific data
+                                </strong>
 
                                 <span class="block text-sm text-gray-500 mt-1">
                                     Keep my account but request deletion of selected data.
                                 </span>
                             </span>
+
                         </label>
 
 
-                        <label class="request-option flex items-start gap-3 bg-white p-4 rounded-xl border">
-                            <input type="radio" name="requestType" value="Data Related Query">
+                        <label
+                            class="request-option flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200">
+
+                            <input type="radio" name="requestType" value="Data Related Query" class="mt-1">
 
                             <span>
-                                <strong>Data-related query</strong>
+                                <strong class="text-gray-900">
+                                    Data-related query
+                                </strong>
 
                                 <span class="block text-sm text-gray-500 mt-1">
                                     Ask questions about my account or personal data.
                                 </span>
                             </span>
+
                         </label>
 
                     </div>
                 </div>
 
 
-                <!-- Additional Details -->
+                <!-- ADDITIONAL DETAILS -->
                 <div>
-                    <label for="details" class="block font-bold text-sm mb-2">
+
+                    <label for="details" class="block font-bold text-sm mb-2 text-gray-800">
                         Additional Details (Optional)
                     </label>
 
                     <textarea id="details" class="field" rows="4" maxlength="2000"
                         placeholder="Tell us more about your request..."></textarea>
+
                 </div>
 
 
-                <!-- Confirmation -->
+                <!-- CONFIRMATION -->
                 <div class="flex items-start gap-3">
 
                     <input type="checkbox" id="confirmation" required class="mt-1">
 
                     <label for="confirmation" class="text-sm text-gray-600">
+
                         I confirm that I own or am authorized to
                         request deletion of the account provided above.
+
                     </label>
 
                 </div>
 
 
-                <!-- Honeypot spam protection -->
+                <!-- HONEYPOT -->
                 <div class="hidden" aria-hidden="true">
-                    <label for="website">Leave this field empty</label>
+
+                    <label for="website">
+                        Leave this field empty
+                    </label>
+
                     <input type="text" id="website" tabindex="-1" autocomplete="off">
+
                 </div>
 
 
-                <!-- Submit Button -->
+                <!-- SUBMIT -->
                 <button type="submit" id="submitButton" class="btn w-full">
 
                     Submit Deletion Request →
@@ -275,7 +458,8 @@
                     Never share your password or Google verification code.
                 </p>
 
-                <!-- Status Message -->
+
+                <!-- STATUS -->
                 <div id="formStatus" class="hidden rounded-xl p-4 text-sm" role="status" aria-live="polite">
                 </div>
 
@@ -284,29 +468,173 @@
         </div>
 
 
-        <!-- Footer -->
-        <footer class="text-center mt-10 text-sm text-gray-600">
+        <!-- SUPPORT -->
+        <div class="text-center mt-10">
 
-            <p>
-                Need help?
-
-                <a href="mailto:samarthshuklaapps.info@gmail.com" class="text-blue-700 font-bold underline">
-
-                    Contact Support
-
-                </a>
+            <p class="text-sm text-gray-700 font-medium">
+                Need help with your request?
             </p>
 
-            <p class="mt-3">
-                © 2026 Pro Typer. All rights reserved.
-            </p>
+            <a href="mailto:samarthshuklaapps.info@gmail.com"
+                class="inline-block mt-2 text-blue-700 font-bold hover:text-blue-900 transition-colors underline">
+                Contact Pro Typer Support →
+            </a>
 
-        </footer>
+        </div>
 
     </main>
 
 
-    <!-- EmailJS Integration -->
+    <!-- FOOTER -->
+    <footer class="bg-white bg-opacity-80 backdrop-blur-md border-t border-blue-100 py-8 sm:py-10 relative z-10">
+
+        <div
+            class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-gray-700 font-semibold text-center md:text-left">
+
+            <div class="flex items-center gap-3">
+
+                <img src="assets/logo.png" alt="Pro Typer Logo" class="w-8 h-8 rounded-lg opacity-80">
+
+                <p>
+                    &copy; 2027 Pro Typer. All rights reserved.
+                </p>
+
+            </div>
+
+
+            <div class="flex flex-wrap justify-center gap-4 sm:gap-8 text-sm sm:text-base">
+
+                <a href="https://www.instagram.com/pro.typer.info" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-blue-600 transition-colors">
+                    Instagram
+                </a>
+
+                <a href="https://www.facebook.com/share/1A2Ar6a1Gp/" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-blue-600 transition-colors">
+                    Facebook
+                </a>
+
+                <a href="https://crowdfund.org/c/support-us-by-donating-a-little-share-of-yours/" target="_blank"
+                    rel="noopener noreferrer" class="hover:text-blue-600 transition-colors">
+                    Support Us
+                </a>
+
+                <a href="aboutus.html" class="hover:text-blue-600 transition-colors">
+                    Developers
+                </a>
+
+                <a href="privacy-policy.html" class="hover:text-blue-600 transition-colors">
+                    Privacy Policy
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- NAVIGATION + BACKGROUND SCRIPT -->
+    <script>
+
+        // Mobile menu
+        const menuButton = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuButton.addEventListener('click', function () {
+
+            const isOpen = mobileMenu.classList.toggle('open');
+
+            menuButton.setAttribute('aria-expanded', isOpen);
+
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+
+            link.addEventListener('click', () => {
+
+                mobileMenu.classList.remove('open');
+                menuButton.setAttribute('aria-expanded', 'false');
+
+            });
+
+        });
+
+
+        // Groovy animated background
+        const canvas = document.getElementById('groovy-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+
+        function resizeCanvas() {
+
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const waveColors = [
+            '#E3F2FD',
+            '#BBDEFB',
+            '#90CAF9',
+            '#64B5F6'
+        ];
+
+        let timeOffset = 0;
+
+        function drawGroovyWaves() {
+
+            ctx.clearRect(0, 0, width, height);
+
+            ctx.fillStyle = waveColors[0];
+            ctx.fillRect(0, 0, width, height);
+
+            for (let i = 1; i < waveColors.length; i++) {
+
+                ctx.beginPath();
+
+                ctx.moveTo(0, height);
+                ctx.lineTo(0, height * 0.1);
+
+                const amplitude = height * 0.12;
+                const frequency = (Math.PI / width) * 1.2;
+                const phaseShift = timeOffset * (i * 0.7);
+                const verticalOffset = (height * 0.22) * i;
+
+                for (let x = 0; x <= width + 30; x += 30) {
+
+                    const y =
+                        Math.sin((x * frequency) + phaseShift)
+                        * amplitude + verticalOffset;
+
+                    ctx.lineTo(x, y);
+
+                }
+
+                ctx.lineTo(width, height);
+                ctx.closePath();
+
+                ctx.fillStyle = waveColors[i];
+                ctx.fill();
+
+            }
+
+            timeOffset += 0.0015;
+
+            requestAnimationFrame(drawGroovyWaves);
+
+        }
+
+        drawGroovyWaves();
+
+    </script>
+
+
+    <!-- EMAILJS INTEGRATION -->
     <script>
 
         // Initialize EmailJS
@@ -316,9 +644,7 @@
 
 
         const deletionForm = document.getElementById("deletionForm");
-
         const submitButton = document.getElementById("submitButton");
-
         const formStatus = document.getElementById("formStatus");
 
 
@@ -349,6 +675,8 @@
 
             }
 
+            formStatus.classList.remove("hidden");
+
         }
 
 
@@ -357,13 +685,12 @@
 
             event.preventDefault();
 
-            // Validate form
             if (!deletionForm.reportValidity()) {
                 return;
             }
 
 
-            // Basic honeypot spam check
+            // Honeypot spam protection
             const honeypot = document.getElementById("website").value.trim();
 
             if (honeypot !== "") {
@@ -371,7 +698,7 @@
             }
 
 
-            // Get form values
+            // Form values
             const email = document.getElementById("email").value.trim();
 
             const playerId = document.getElementById("playerId").value.trim();
@@ -415,9 +742,7 @@
             };
 
 
-            // Disable button while submitting
             submitButton.disabled = true;
-
             submitButton.textContent = "Submitting...";
 
             formStatus.classList.add("hidden");
@@ -425,47 +750,33 @@
 
             try {
 
-                // Send email through EmailJS
                 await emailjs.send(
-
                     "service_2qzag6p",
-
                     "template_rdrb69c",
-
                     templateParams
-
                 );
 
 
-                // Successful submission
                 showStatus(
                     "Your request has been submitted successfully! A confirmation email will be sent to your registered email address. This confirms receipt only; your account has not been deleted yet.",
                     "success"
                 );
 
-
-                // Reset form
                 deletionForm.reset();
 
 
             } catch (error) {
 
-                // Log error for debugging
                 console.error("EmailJS Error:", error);
 
-
-                // Display error
                 showStatus(
                     "Something went wrong while submitting your request. Please try again later or contact samarthshuklaapps.info@gmail.com.",
                     "error"
                 );
 
-
             } finally {
 
-                // Re-enable button
                 submitButton.disabled = false;
-
                 submitButton.textContent = "Submit Deletion Request →";
 
             }
