@@ -1,89 +1,319 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy Policy - Pro Typer</title>
+
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
     body {
-      background-color: #C1E8FF;
+      font-family: 'Inter', sans-serif;
+      color: #1E293B;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    #groovy-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+    }
+
+    #mobile-menu {
+      display: none;
+    }
+
+    #mobile-menu.active {
+      display: flex;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
   </style>
 </head>
-<body class="text-gray-800 font-sans px-6 py-12 leading-relaxed">
 
-  <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md p-8">
-    <h1 class="text-3xl font-bold mb-4 text-center">Privacy Policy</h1>
-    <p class="text-sm text-center text-gray-500 mb-8">Effective Date: April 9, 2023</p>
+<body class="text-gray-800 leading-relaxed">
 
-    <h2 class="text-xl font-semibold mt-6 mb-2">1. Introduction</h2>
-    <p>
-      Pro Typer ("we", "our", or "us") respects your privacy. This Privacy Policy explains how we collect, use, and protect your information when you use our mobile application <strong>Pro Typer</strong>, available on the Google Play Store.
-    </p>
+  <!-- Animated Background -->
+  <canvas id="groovy-canvas"></canvas>
 
-    <h2 class="text-xl font-semibold mt-6 mb-2">2. Data Collection</h2>
-    <p>
-      We do <strong>not collect any personal information</strong> such as your name, email address, or contact details. However, we may collect the following non-personal information automatically:
-    </p>
-    <ul class="list-disc ml-6 mt-2">
-      <li>App usage data</li>
-      <li>Crash reports</li>
-      <li>Device type, operating system, and session duration</li>
-    </ul>
-    <p>This data is used solely to improve the app’s performance and user experience.</p>
+  <!-- Navbar -->
+  <nav
+    class="fixed w-full z-50 bg-white bg-opacity-70 backdrop-filter backdrop-blur-lg py-4 px-4 sm:px-6 transition-all shadow-sm">
+    <div class="max-w-6xl mx-auto flex justify-between items-center relative">
 
-    <h2 class="text-xl font-semibold mt-6 mb-2">3. Third-Party Services</h2>
-    <p>
-      We use the following third-party services that may collect data to operate and analyze the app:
-    </p>
-    <ul class="list-disc ml-6 mt-2">
-      <li>Google Firebase (for crash reporting and analytics)</li>
-      <li>Google AdMob (for displaying ads)</li>
-    </ul>
-    <p>These services may collect anonymous usage statistics or device identifiers. Their data handling is governed by their own privacy policies.</p>
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-3">
+          <img src="assets/logo.png" alt="Pro Typer Logo" class="w-10 h-10 rounded-xl shadow-sm" />
+          <span class="text-xl font-extrabold tracking-tight text-gray-900">Pro Typer</span>
+        </a>
+      </div>
 
-    <h2 class="text-xl font-semibold mt-6 mb-2">4. Permissions Used</h2>
-    <p>The app requests the following permissions:</p>
-    <ul class="list-disc ml-6 mt-2">
-      <li><strong>Internet access</strong> – to load content and serve ads</li>
-      <li><strong>Notification access</strong> – to send you updates or reminders</li>
-    </ul>
-    <p>No other sensitive permissions are required or used.</p>
+      <div class="hidden md:flex gap-8 font-semibold text-gray-700">
+        <a href="index.html#modes" class="hover:text-blue-600 transition-colors">Modes</a>
+        <a href="index.html#ranksandxp" class="hover:text-blue-600 transition-colors">Ranks & XP</a>
+        <a href="aboutus.html" class="hover:text-blue-600 transition-colors">Developers</a>
+      </div>
 
-    <h2 class="text-xl font-semibold mt-6 mb-2">5. Advertising</h2>
-    <p>
-      We use <strong>Google AdMob</strong> to show ads. These ads may be personalized based on your usage or generalized based on region and preferences. You can opt out of personalized ads in your Google account settings.
-    </p>
+      <div class="flex items-center gap-4">
+        <a href="https://play.google.com/store/apps/details?id=com.samarthshukla.protyper" target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-block px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-full transition-all shadow-md">
+          Download
+        </a>
 
-    <h2 class="text-xl font-semibold mt-6 mb-2">6. User Accounts</h2>
-    <p>The app does <strong>not require or support user registration or login</strong>. You can use all features without creating an account.</p>
+        <button id="menu-btn" class="md:hidden text-gray-900 focus:outline-none" aria-label="Toggle navigation menu"
+          aria-expanded="false">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
 
-    <h2 class="text-xl font-semibold mt-6 mb-2">7. Data Sharing</h2>
-    <p>We do <strong>not share</strong> any data with third parties except for analytics and advertising as mentioned above. No data is sold or misused.</p>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+      class="flex-col absolute top-full left-0 w-full bg-white bg-opacity-95 backdrop-blur-xl border-b border-gray-200 shadow-xl py-6 px-6 gap-6 font-bold text-center text-lg text-gray-800 transition-all duration-300">
 
-    <h2 class="text-xl font-semibold mt-6 mb-2">8. Children’s Privacy</h2>
-    <p>
-      Pro Typer is suitable for <strong>users of all ages</strong>, including children under 13. We do not knowingly collect personal data from children.
-    </p>
+      <a href="index.html#modes" class="mobile-link hover:text-blue-600">Modes</a>
+      <a href="index.html#ranksandxp" class="mobile-link hover:text-blue-600">Ranks & XP</a>
+      <a href="aboutus.html" class="mobile-link hover:text-blue-600">Developers</a>
 
-    <h2 class="text-xl font-semibold mt-6 mb-2">9. Your Rights</h2>
-    <p>
-      Since no personal information is collected, there’s no user-identifiable data to access, modify, or delete.
-    </p>
+      <a href="https://play.google.com/store/apps/details?id=com.samarthshukla.protyper" target="_blank"
+        rel="noopener noreferrer" class="px-6 py-3 mt-2 bg-blue-600 text-white rounded-full mx-auto w-max shadow-md">
+        Download Now
+      </a>
+    </div>
+  </nav>
 
-    <h2 class="text-xl font-semibold mt-6 mb-2">10. Changes to This Policy</h2>
-    <p>
-      We may update this Privacy Policy from time to time. Any changes will be posted on this page with a revised effective date. We recommend reviewing this page periodically.
-    </p>
+  <!-- Main Content -->
+  <main class="relative z-10 px-4 sm:px-6 pt-32 pb-16">
 
-    <h2 class="text-xl font-semibold mt-6 mb-2">11. Contact Us</h2>
-    <p>
-      If you have any questions or concerns regarding this Privacy Policy, please contact us at:<br>
-      <a href="mailto:samarthshuklaapps.info@gmail.com" class="text-blue-600 underline">samarthshuklaapps.info@gmail.com</a>
-    </p>
-  </div>
+    <div
+      class="max-w-3xl mx-auto bg-white bg-opacity-90 backdrop-filter backdrop-blur-md rounded-2xl shadow-xl border border-white p-6 sm:p-8 md:p-10">
+
+      <h1 class="text-3xl sm:text-4xl font-extrabold mb-4 text-center text-gray-900">
+        Privacy Policy
+      </h1>
+
+      <p class="text-sm text-center text-gray-500 mb-8">
+        Effective Date: April 9, 2023
+      </p>
+
+      <h2 class="text-xl font-semibold mt-6 mb-2">1. Introduction</h2>
+      <p>
+        Pro Typer ("we", "our", or "us") respects your privacy. This Privacy Policy explains how we collect, use, and
+        protect your information when you use our mobile application <strong>Pro Typer</strong>, available on the Google
+        Play Store.
+      </p>
+
+      <h2 class="text-xl font-semibold mt-6 mb-2">2. Data Collection</h2>
+      <p>
+        We do <strong>not collect any personal information</strong> such as your name, email address, or contact
+        details. However, we may collect the following non-personal information automatically:
+      </p>
+
+      <ul class="list-disc ml-6 mt-2">
+        <li>App usage data</li>
+        <li>Crash reports</li>
+        <li>Device type, operating system, and session duration</li>
+      </ul>
+
+      <p>
+        This data is used solely to improve the app’s performance and user experience.
+      </p>
+
+      <h2 class="text-xl font-semibold mt-6 mb-2">3. Third-Party Services</h2>
+      <p>
+        We use the following third-party services that may collect data to operate and analyze the app:
+      </p>
+
+      <ul class="list-disc ml-6 mt-2">
+        <li>Google Firebase (for crash reporting and analytics)</li>
+        <li>Google AdMob (for displaying ads)</li>
+      </ul>
+
+      <p>
+        These services may collect anonymous usage statistics or device identifiers. Their data handling is governed by
+        their own privacy policies.
+      </p>
+
+      <h2 class="text-xl font-semibold mt-6 mb-2">4. Permissions Used</h2>
+      <p>The app requests the following permissions:</p>
+
+      <ul class="list-disc ml-6 mt-2">
+        <li><strong>Internet access</strong> – to load content and serve ads</li>
+        <li><strong>Notification access</strong> – to send you updates or reminders</li>
+      </ul>
+
+      <p>No other sensitive permissions are required or used.</p>
+
+      <h2 class="text-xl font-semibold mt-6 mb-2">5. Advertising</h2>
+      <p>
+        We use <strong>Google AdMob</strong> to show ads. These ads may be personalized based on your usage or
+        generalized based on region and preferences. You can opt out of personalized ads in your Google account
+        settings.
+      </p>
+
+      <h2 class="text-xl font-semibold mt-6 mb-2">6. User Accounts</h2>
+      <p>
+        The app does <strong>not require or support user registration or login</strong>. You can use all features
+        without creating an account.
+      </p>
+
+      <h2 class="text-xl font-semibold mt-6 mb-2">7. Data Sharing</h2>
+      <p>
+        We do <strong>not share</strong> any data with third parties except for analytics and advertising as mentioned
+        above. No data is sold or misused.
+      </p>
+
+      <h2 class="text-xl font-semibold mt-6 mb-2">8. Children’s Privacy</h2>
+      <p>
+        Pro Typer is suitable for <strong>users of all ages</strong>, including children under 13. We do not knowingly
+        collect personal data from children.
+      </p>
+
+      <h2 class="text-xl font-semibold mt-6 mb-2">9. Your Rights</h2>
+      <p>
+        Since no personal information is collected, there’s no user-identifiable data to access, modify, or delete.
+      </p>
+
+      <h2 class="text-xl font-semibold mt-6 mb-2">10. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time. Any changes will be posted on this page with a revised
+        effective date. We recommend reviewing this page periodically.
+      </p>
+
+      <h2 class="text-xl font-semibold mt-6 mb-2">11. Contact Us</h2>
+      <p>
+        If you have any questions or concerns regarding this Privacy Policy, please contact us at:
+        <a href="mailto:samarthshuklaapps.info@gmail.com" class="text-blue-600 underline">
+          samarthshuklaapps.info@gmail.com
+        </a>
+      </p>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white bg-opacity-80 backdrop-blur-md border-t border-blue-100 py-8 sm:py-10 relative z-10">
+    <div
+      class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-gray-700 font-semibold text-center md:text-left">
+
+      <div class="flex items-center gap-3">
+        <img src="assets/logo.png" alt="Pro Typer Logo" class="w-8 h-8 rounded-lg opacity-80" />
+        <p>&copy; <span id="currentYear"></span> Pro Typer. All rights reserved.</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4 sm:gap-8 text-sm sm:text-base">
+        <a href="https://www.instagram.com/pro.typer.info" target="_blank" rel="noopener noreferrer"
+          class="hover:text-blue-600 transition-colors">Instagram</a>
+
+        <a href="https://www.facebook.com/share/1A2Ar6a1Gp/" target="_blank" rel="noopener noreferrer"
+          class="hover:text-blue-600 transition-colors">Facebook</a>
+
+        <a href="https://crowdfund.org/c/support-us-by-donating-a-little-share-of-yours/" target="_blank"
+          rel="noopener noreferrer" class="hover:text-blue-600 transition-colors">Support Us</a>
+
+        <a href="aboutus.html" class="hover:text-blue-600 transition-colors">Developers</a>
+
+        <a href="delete-account.html" class="hover:text-blue-600 transition-colors">Delete Account</a>
+
+        <a href="privacy-policy.html" class="hover:text-blue-600 transition-colors">Privacy Policy</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+  </script>
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('active');
+      menuBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Animated groovy background
+    const canvas = document.getElementById('groovy-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width, height;
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    const waveColors = [
+      '#E3F2FD',
+      '#BBDEFB',
+      '#90CAF9',
+      '#64B5F6'
+    ];
+
+    let timeOffset = 0;
+
+    function drawGroovyWaves() {
+      ctx.clearRect(0, 0, width, height);
+
+      ctx.fillStyle = waveColors[0];
+      ctx.fillRect(0, 0, width, height);
+
+      for (let i = 1; i < waveColors.length; i++) {
+        ctx.beginPath();
+        ctx.moveTo(0, height);
+        ctx.lineTo(0, height * 0.1);
+
+        let amplitude = height * 0.12;
+        let frequency = (Math.PI / width) * 1.2;
+        let speedModifier = i * 0.7;
+        let phaseShift = timeOffset * speedModifier;
+        let verticalOffset = (height * 0.22) * i;
+
+        for (let x = 0; x <= width + 30; x += 30) {
+          let y = Math.sin((x * frequency) + phaseShift) * amplitude + verticalOffset;
+          ctx.lineTo(x, y);
+        }
+
+        ctx.lineTo(width, height);
+        ctx.closePath();
+
+        ctx.fillStyle = waveColors[i];
+        ctx.fill();
+      }
+
+      timeOffset += 0.0015;
+      requestAnimationFrame(drawGroovyWaves);
+    }
+
+    drawGroovyWaves();
+  </script>
 
 </body>
+
 </html>

@@ -443,7 +443,7 @@
       class="max-w-8xl mx-auto px-6 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-gray-700 font-semibold text-center md:text-left">
       <div class="flex items-center gap-3">
         <img src="assets/logo.png" alt="Pro Typer Logo" class="w-8 h-8 rounded-lg opacity-80" />
-        <p>&copy; 2027 Pro Typer. All rights reserved.</p>
+        <p>&copy; <span id="currentYear"></span> Pro Typer. All rights reserved.</p>
       </div>
 
 
@@ -458,12 +458,16 @@
         <a href="privacy-policy.html" class="hover:text-blue-600 transition-colors">Privacy Policy</a>
       </div>
 
-      <p class="footer-credit">Designed & Developed by <a href="https://samarthshukla.vercel.app/"><strong>Samarth Shukla</strong></a></p>
+      <p class="footer-credit">Designed & Developed by <a href="https://samarthshukla.vercel.app/"><strong>Samarth
+            Shukla</strong></a></p>
 
     </div>
   </footer>
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+  </script>
   <script>
     const canvas = document.getElementById('groovy-canvas');
     const ctx = canvas.getContext('2d');

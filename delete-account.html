@@ -496,7 +496,7 @@
                 <img src="assets/logo.png" alt="Pro Typer Logo" class="w-8 h-8 rounded-lg opacity-80">
 
                 <p>
-                    &copy; 2027 Pro Typer. All rights reserved.
+                    &copy; <span id="currentYear"></span> Pro Typer. All rights reserved.
                 </p>
 
             </div>
@@ -532,6 +532,10 @@
         </div>
 
     </footer>
+
+    <script>
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
+    </script>
 
 
     <!-- NAVIGATION + BACKGROUND SCRIPT -->
